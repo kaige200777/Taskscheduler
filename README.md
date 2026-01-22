@@ -26,7 +26,7 @@
 TIME_POINTS="07:50,11:50,13:50,16:50"
 
 # 要执行的脚本路径
-SCRIPT_TO_RUN="./x.sh"
+SCRIPT_TO_RUN="./x-copy.sh"
 
 # 日志文件路径（可选）
 LOG_FILE="/var/log/scheduler.log"
@@ -45,10 +45,10 @@ GRACE_PERIOD=1800
 
 ### 1. 准备工作
 
-在手机Linux环境中，确保您有以下工具：
-- bash
-- date
-- rtcwake（可选，用于精确唤醒）
+1、adb
+2、scrpy
+都可以从github.com下载最新版本
+通过adb工具连接手机，自建一个操作手机的sh脚本比如：x-copy.sh
 
 ### 2. 设置执行权限
 
@@ -65,8 +65,10 @@ chmod +x scheduler.sh x-copy.sh
 ```bash
 ./scheduler.sh
 ```
+windows下一键部署：
+在powershell中一键部署命令：powershell -ExecutionPolicy Bypass -File ".\deploy-scheduler.ps1"
 
-### 5. 后台运行（可选）
+### 5. 也可手动设置后台运行（可选）
 
 ```bash
 nohup ./scheduler.sh > scheduler.log 2>&1 &
